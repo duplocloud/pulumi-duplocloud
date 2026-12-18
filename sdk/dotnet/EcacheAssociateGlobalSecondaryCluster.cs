@@ -63,6 +63,9 @@ namespace DuploCloud.Pulumi
     ///         SecondaryClusterName = "red11sc",
     ///         SecondaryKmsKey = "3425fe44-70ad-4eb0-b737-0655ff80d8ae",
     ///         AuthToken = "qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw",
+    ///         SnapshotRetentionLimit = 7,
+    ///         SnapshotWindow = "05:00-09:00",
+    ///         PreferredMaintenanceWindow = "sun:23:00-mon:01:30",
     ///     });
     /// 
     /// });
@@ -112,6 +115,13 @@ namespace DuploCloud.Pulumi
         public Output<string> Identifier { get; private set; } = null!;
 
         /// <summary>
+        /// Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+        /// sun:23:00-mon:01:30.
+        /// </summary>
+        [Output("preferredMaintenanceWindow")]
+        public Output<string> PreferredMaintenanceWindow { get; private set; } = null!;
+
+        /// <summary>
         /// The name of the elasticache instance that need to be created as secondary regional cluster.
         /// </summary>
         [Output("secondaryClusterName")]
@@ -134,6 +144,20 @@ namespace DuploCloud.Pulumi
         /// </summary>
         [Output("secondaryTenantId")]
         public Output<string> SecondaryTenantId { get; private set; } = null!;
+
+        /// <summary>
+        /// Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+        /// </summary>
+        [Output("snapshotRetentionLimit")]
+        public Output<int> SnapshotRetentionLimit { get; private set; } = null!;
+
+        /// <summary>
+        /// Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+        /// a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+        /// automatically chooses an appropriate time range.
+        /// </summary>
+        [Output("snapshotWindow")]
+        public Output<string> SnapshotWindow { get; private set; } = null!;
 
         /// <summary>
         /// The GUID of the tenant that the elasticache instance datastore has been created in.
@@ -221,6 +245,13 @@ namespace DuploCloud.Pulumi
         public Input<string> GlobalDatastoreId { get; set; } = null!;
 
         /// <summary>
+        /// Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+        /// sun:23:00-mon:01:30.
+        /// </summary>
+        [Input("preferredMaintenanceWindow")]
+        public Input<string>? PreferredMaintenanceWindow { get; set; }
+
+        /// <summary>
         /// The name of the elasticache instance that need to be created as secondary regional cluster.
         /// </summary>
         [Input("secondaryClusterName", required: true)]
@@ -237,6 +268,20 @@ namespace DuploCloud.Pulumi
         /// </summary>
         [Input("secondaryTenantId", required: true)]
         public Input<string> SecondaryTenantId { get; set; } = null!;
+
+        /// <summary>
+        /// Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+        /// </summary>
+        [Input("snapshotRetentionLimit")]
+        public Input<int>? SnapshotRetentionLimit { get; set; }
+
+        /// <summary>
+        /// Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+        /// a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+        /// automatically chooses an appropriate time range.
+        /// </summary>
+        [Input("snapshotWindow")]
+        public Input<string>? SnapshotWindow { get; set; }
 
         /// <summary>
         /// The GUID of the tenant that the elasticache instance datastore has been created in.
@@ -287,6 +332,13 @@ namespace DuploCloud.Pulumi
         public Input<string>? Identifier { get; set; }
 
         /// <summary>
+        /// Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+        /// sun:23:00-mon:01:30.
+        /// </summary>
+        [Input("preferredMaintenanceWindow")]
+        public Input<string>? PreferredMaintenanceWindow { get; set; }
+
+        /// <summary>
         /// The name of the elasticache instance that need to be created as secondary regional cluster.
         /// </summary>
         [Input("secondaryClusterName")]
@@ -309,6 +361,20 @@ namespace DuploCloud.Pulumi
         /// </summary>
         [Input("secondaryTenantId")]
         public Input<string>? SecondaryTenantId { get; set; }
+
+        /// <summary>
+        /// Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+        /// </summary>
+        [Input("snapshotRetentionLimit")]
+        public Input<int>? SnapshotRetentionLimit { get; set; }
+
+        /// <summary>
+        /// Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+        /// a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+        /// automatically chooses an appropriate time range.
+        /// </summary>
+        [Input("snapshotWindow")]
+        public Input<string>? SnapshotWindow { get; set; }
 
         /// <summary>
         /// The GUID of the tenant that the elasticache instance datastore has been created in.

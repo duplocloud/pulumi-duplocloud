@@ -44,6 +44,8 @@ type AzureK8NodePool struct {
 	Identifier pulumi.IntOutput `pulumi:"identifier"`
 	// The maximum number of nodes which should exist within this Node Pool.
 	MaxCapacity pulumi.IntOutput `pulumi:"maxCapacity"`
+	// The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
+	MaxPodsPerNode pulumi.IntOutput `pulumi:"maxPodsPerNode"`
 	// The minimum number of nodes which should exist within this Node Pool.
 	MinCapacity pulumi.IntOutput `pulumi:"minCapacity"`
 	// The name of the node pool.
@@ -127,6 +129,8 @@ type azureK8NodePoolState struct {
 	Identifier *int `pulumi:"identifier"`
 	// The maximum number of nodes which should exist within this Node Pool.
 	MaxCapacity *int `pulumi:"maxCapacity"`
+	// The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
+	MaxPodsPerNode *int `pulumi:"maxPodsPerNode"`
 	// The minimum number of nodes which should exist within this Node Pool.
 	MinCapacity *int `pulumi:"minCapacity"`
 	// The name of the node pool.
@@ -166,6 +170,8 @@ type AzureK8NodePoolState struct {
 	Identifier pulumi.IntPtrInput
 	// The maximum number of nodes which should exist within this Node Pool.
 	MaxCapacity pulumi.IntPtrInput
+	// The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
+	MaxPodsPerNode pulumi.IntPtrInput
 	// The minimum number of nodes which should exist within this Node Pool.
 	MinCapacity pulumi.IntPtrInput
 	// The name of the node pool.
@@ -209,6 +215,8 @@ type azureK8NodePoolArgs struct {
 	Identifier *int `pulumi:"identifier"`
 	// The maximum number of nodes which should exist within this Node Pool.
 	MaxCapacity int `pulumi:"maxCapacity"`
+	// The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
+	MaxPodsPerNode *int `pulumi:"maxPodsPerNode"`
 	// The minimum number of nodes which should exist within this Node Pool.
 	MinCapacity int `pulumi:"minCapacity"`
 	// The name of the node pool.
@@ -249,6 +257,8 @@ type AzureK8NodePoolArgs struct {
 	Identifier pulumi.IntPtrInput
 	// The maximum number of nodes which should exist within this Node Pool.
 	MaxCapacity pulumi.IntInput
+	// The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
+	MaxPodsPerNode pulumi.IntPtrInput
 	// The minimum number of nodes which should exist within this Node Pool.
 	MinCapacity pulumi.IntInput
 	// The name of the node pool.
@@ -390,6 +400,11 @@ func (o AzureK8NodePoolOutput) Identifier() pulumi.IntOutput {
 // The maximum number of nodes which should exist within this Node Pool.
 func (o AzureK8NodePoolOutput) MaxCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v *AzureK8NodePool) pulumi.IntOutput { return v.MaxCapacity }).(pulumi.IntOutput)
+}
+
+// The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
+func (o AzureK8NodePoolOutput) MaxPodsPerNode() pulumi.IntOutput {
+	return o.ApplyT(func(v *AzureK8NodePool) pulumi.IntOutput { return v.MaxPodsPerNode }).(pulumi.IntOutput)
 }
 
 // The minimum number of nodes which should exist within this Node Pool.

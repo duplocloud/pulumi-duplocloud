@@ -108,7 +108,9 @@ class RdsInstanceArgs:
                multiple Availability Zones. | | aurora-iopt1 | Provisioned IOPS, similar to io1 | Varies | Aurora databases needing
                guaranteed, high-performance IOPS. Aurora I/O-Optimized storage offers provisioned IOPS for Aurora clusters that require
                consistently high performance for critical workloads. |
-        :param pulumi.Input[bool] store_details_in_secret_manager: Whether or not to store RDS details in the AWS secrets manager.
+        :param pulumi.Input[bool] store_details_in_secret_manager: Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+               it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+               DuploCloud cannot remove the credentials from Secrets Manager.
         :param pulumi.Input['RdsInstanceV2ScalingConfigurationArgs'] v2_scaling_configuration: Serverless v2 scaling configuration specifying the min and max scaling capacity (in ACUs). This configuration is only
                applicable for serverless instances.
         """
@@ -535,7 +537,9 @@ class RdsInstanceArgs:
     @pulumi.getter(name="storeDetailsInSecretManager")
     def store_details_in_secret_manager(self) -> Optional[pulumi.Input[bool]]:
         """
-        Whether or not to store RDS details in the AWS secrets manager.
+        Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+        it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+        DuploCloud cannot remove the credentials from Secrets Manager.
         """
         return pulumi.get(self, "store_details_in_secret_manager")
 
@@ -660,7 +664,9 @@ class _RdsInstanceState:
                multiple Availability Zones. | | aurora-iopt1 | Provisioned IOPS, similar to io1 | Varies | Aurora databases needing
                guaranteed, high-performance IOPS. Aurora I/O-Optimized storage offers provisioned IOPS for Aurora clusters that require
                consistently high performance for critical workloads. |
-        :param pulumi.Input[bool] store_details_in_secret_manager: Whether or not to store RDS details in the AWS secrets manager.
+        :param pulumi.Input[bool] store_details_in_secret_manager: Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+               it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+               DuploCloud cannot remove the credentials from Secrets Manager.
         :param pulumi.Input[str] tenant_id: The GUID of the tenant that the RDS instance will be created in.
         :param pulumi.Input['RdsInstanceV2ScalingConfigurationArgs'] v2_scaling_configuration: Serverless v2 scaling configuration specifying the min and max scaling capacity (in ACUs). This configuration is only
                applicable for serverless instances.
@@ -1177,7 +1183,9 @@ class _RdsInstanceState:
     @pulumi.getter(name="storeDetailsInSecretManager")
     def store_details_in_secret_manager(self) -> Optional[pulumi.Input[bool]]:
         """
-        Whether or not to store RDS details in the AWS secrets manager.
+        Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+        it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+        DuploCloud cannot remove the credentials from Secrets Manager.
         """
         return pulumi.get(self, "store_details_in_secret_manager")
 
@@ -1683,7 +1691,9 @@ class RdsInstance(pulumi.CustomResource):
                multiple Availability Zones. | | aurora-iopt1 | Provisioned IOPS, similar to io1 | Varies | Aurora databases needing
                guaranteed, high-performance IOPS. Aurora I/O-Optimized storage offers provisioned IOPS for Aurora clusters that require
                consistently high performance for critical workloads. |
-        :param pulumi.Input[bool] store_details_in_secret_manager: Whether or not to store RDS details in the AWS secrets manager.
+        :param pulumi.Input[bool] store_details_in_secret_manager: Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+               it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+               DuploCloud cannot remove the credentials from Secrets Manager.
         :param pulumi.Input[str] tenant_id: The GUID of the tenant that the RDS instance will be created in.
         :param pulumi.Input[Union['RdsInstanceV2ScalingConfigurationArgs', 'RdsInstanceV2ScalingConfigurationArgsDict']] v2_scaling_configuration: Serverless v2 scaling configuration specifying the min and max scaling capacity (in ACUs). This configuration is only
                applicable for serverless instances.
@@ -2288,7 +2298,9 @@ class RdsInstance(pulumi.CustomResource):
                multiple Availability Zones. | | aurora-iopt1 | Provisioned IOPS, similar to io1 | Varies | Aurora databases needing
                guaranteed, high-performance IOPS. Aurora I/O-Optimized storage offers provisioned IOPS for Aurora clusters that require
                consistently high performance for critical workloads. |
-        :param pulumi.Input[bool] store_details_in_secret_manager: Whether or not to store RDS details in the AWS secrets manager.
+        :param pulumi.Input[bool] store_details_in_secret_manager: Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+               it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+               DuploCloud cannot remove the credentials from Secrets Manager.
         :param pulumi.Input[str] tenant_id: The GUID of the tenant that the RDS instance will be created in.
         :param pulumi.Input[Union['RdsInstanceV2ScalingConfigurationArgs', 'RdsInstanceV2ScalingConfigurationArgsDict']] v2_scaling_configuration: Serverless v2 scaling configuration specifying the min and max scaling capacity (in ACUs). This configuration is only
                applicable for serverless instances.
@@ -2637,7 +2649,9 @@ class RdsInstance(pulumi.CustomResource):
     @pulumi.getter(name="storeDetailsInSecretManager")
     def store_details_in_secret_manager(self) -> pulumi.Output[Optional[bool]]:
         """
-        Whether or not to store RDS details in the AWS secrets manager.
+        Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+        it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+        DuploCloud cannot remove the credentials from Secrets Manager.
         """
         return pulumi.get(self, "store_details_in_secret_manager")
 

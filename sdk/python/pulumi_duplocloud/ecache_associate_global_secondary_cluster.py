@@ -25,7 +25,10 @@ class EcacheAssociateGlobalSecondaryClusterArgs:
                  tenant_id: pulumi.Input[str],
                  auth_token: Optional[pulumi.Input[str]] = None,
                  description: Optional[pulumi.Input[str]] = None,
-                 secondary_kms_key: Optional[pulumi.Input[str]] = None):
+                 preferred_maintenance_window: Optional[pulumi.Input[str]] = None,
+                 secondary_kms_key: Optional[pulumi.Input[str]] = None,
+                 snapshot_retention_limit: Optional[pulumi.Input[int]] = None,
+                 snapshot_window: Optional[pulumi.Input[str]] = None):
         """
         The set of arguments for constructing a EcacheAssociateGlobalSecondaryCluster resource.
         :param pulumi.Input[str] global_datastore_id: Specify the global datastore name with which the secondary regional cluster should be associated.
@@ -34,7 +37,13 @@ class EcacheAssociateGlobalSecondaryClusterArgs:
         :param pulumi.Input[str] tenant_id: The GUID of the tenant that the elasticache instance datastore has been created in.
         :param pulumi.Input[str] auth_token: Set a password for authenticating to the ElastiCache instance.
         :param pulumi.Input[str] description: The description for secondary cluster
+        :param pulumi.Input[str] preferred_maintenance_window: Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+               sun:23:00-mon:01:30.
         :param pulumi.Input[str] secondary_kms_key: Specify kms key for secondary cluster
+        :param pulumi.Input[int] snapshot_retention_limit: Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+        :param pulumi.Input[str] snapshot_window: Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+               a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+               automatically chooses an appropriate time range.
         """
         pulumi.set(__self__, "global_datastore_id", global_datastore_id)
         pulumi.set(__self__, "secondary_cluster_name", secondary_cluster_name)
@@ -44,8 +53,14 @@ class EcacheAssociateGlobalSecondaryClusterArgs:
             pulumi.set(__self__, "auth_token", auth_token)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if preferred_maintenance_window is not None:
+            pulumi.set(__self__, "preferred_maintenance_window", preferred_maintenance_window)
         if secondary_kms_key is not None:
             pulumi.set(__self__, "secondary_kms_key", secondary_kms_key)
+        if snapshot_retention_limit is not None:
+            pulumi.set(__self__, "snapshot_retention_limit", snapshot_retention_limit)
+        if snapshot_window is not None:
+            pulumi.set(__self__, "snapshot_window", snapshot_window)
 
     @property
     @pulumi.getter(name="globalDatastoreId")
@@ -120,6 +135,19 @@ class EcacheAssociateGlobalSecondaryClusterArgs:
         pulumi.set(self, "description", value)
 
     @property
+    @pulumi.getter(name="preferredMaintenanceWindow")
+    def preferred_maintenance_window(self) -> Optional[pulumi.Input[str]]:
+        """
+        Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+        sun:23:00-mon:01:30.
+        """
+        return pulumi.get(self, "preferred_maintenance_window")
+
+    @preferred_maintenance_window.setter
+    def preferred_maintenance_window(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "preferred_maintenance_window", value)
+
+    @property
     @pulumi.getter(name="secondaryKmsKey")
     def secondary_kms_key(self) -> Optional[pulumi.Input[str]]:
         """
@@ -131,6 +159,32 @@ class EcacheAssociateGlobalSecondaryClusterArgs:
     def secondary_kms_key(self, value: Optional[pulumi.Input[str]]):
         pulumi.set(self, "secondary_kms_key", value)
 
+    @property
+    @pulumi.getter(name="snapshotRetentionLimit")
+    def snapshot_retention_limit(self) -> Optional[pulumi.Input[int]]:
+        """
+        Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+        """
+        return pulumi.get(self, "snapshot_retention_limit")
+
+    @snapshot_retention_limit.setter
+    def snapshot_retention_limit(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "snapshot_retention_limit", value)
+
+    @property
+    @pulumi.getter(name="snapshotWindow")
+    def snapshot_window(self) -> Optional[pulumi.Input[str]]:
+        """
+        Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+        a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+        automatically chooses an appropriate time range.
+        """
+        return pulumi.get(self, "snapshot_window")
+
+    @snapshot_window.setter
+    def snapshot_window(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "snapshot_window", value)
+
 
 @pulumi.input_type
 class _EcacheAssociateGlobalSecondaryClusterState:
@@ -139,10 +193,13 @@ class _EcacheAssociateGlobalSecondaryClusterState:
                  description: Optional[pulumi.Input[str]] = None,
                  global_datastore_id: Optional[pulumi.Input[str]] = None,
                  identifier: Optional[pulumi.Input[str]] = None,
+                 preferred_maintenance_window: Optional[pulumi.Input[str]] = None,
                  secondary_cluster_name: Optional[pulumi.Input[str]] = None,
                  secondary_kms_key: Optional[pulumi.Input[str]] = None,
                  secondary_region: Optional[pulumi.Input[str]] = None,
                  secondary_tenant_id: Optional[pulumi.Input[str]] = None,
+                 snapshot_retention_limit: Optional[pulumi.Input[int]] = None,
+                 snapshot_window: Optional[pulumi.Input[str]] = None,
                  tenant_id: Optional[pulumi.Input[str]] = None):
         """
         Input properties used for looking up and filtering EcacheAssociateGlobalSecondaryCluster resources.
@@ -150,10 +207,16 @@ class _EcacheAssociateGlobalSecondaryClusterState:
         :param pulumi.Input[str] description: The description for secondary cluster
         :param pulumi.Input[str] global_datastore_id: Specify the global datastore name with which the secondary regional cluster should be associated.
         :param pulumi.Input[str] identifier: Fullname for secondary regional cluster
+        :param pulumi.Input[str] preferred_maintenance_window: Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+               sun:23:00-mon:01:30.
         :param pulumi.Input[str] secondary_cluster_name: The name of the elasticache instance that need to be created as secondary regional cluster.
         :param pulumi.Input[str] secondary_kms_key: Specify kms key for secondary cluster
         :param pulumi.Input[str] secondary_region: Region of secondary cluster
         :param pulumi.Input[str] secondary_tenant_id: The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.
+        :param pulumi.Input[int] snapshot_retention_limit: Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+        :param pulumi.Input[str] snapshot_window: Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+               a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+               automatically chooses an appropriate time range.
         :param pulumi.Input[str] tenant_id: The GUID of the tenant that the elasticache instance datastore has been created in.
         """
         if auth_token is not None:
@@ -164,6 +227,8 @@ class _EcacheAssociateGlobalSecondaryClusterState:
             pulumi.set(__self__, "global_datastore_id", global_datastore_id)
         if identifier is not None:
             pulumi.set(__self__, "identifier", identifier)
+        if preferred_maintenance_window is not None:
+            pulumi.set(__self__, "preferred_maintenance_window", preferred_maintenance_window)
         if secondary_cluster_name is not None:
             pulumi.set(__self__, "secondary_cluster_name", secondary_cluster_name)
         if secondary_kms_key is not None:
@@ -172,6 +237,10 @@ class _EcacheAssociateGlobalSecondaryClusterState:
             pulumi.set(__self__, "secondary_region", secondary_region)
         if secondary_tenant_id is not None:
             pulumi.set(__self__, "secondary_tenant_id", secondary_tenant_id)
+        if snapshot_retention_limit is not None:
+            pulumi.set(__self__, "snapshot_retention_limit", snapshot_retention_limit)
+        if snapshot_window is not None:
+            pulumi.set(__self__, "snapshot_window", snapshot_window)
         if tenant_id is not None:
             pulumi.set(__self__, "tenant_id", tenant_id)
 
@@ -224,6 +293,19 @@ class _EcacheAssociateGlobalSecondaryClusterState:
         pulumi.set(self, "identifier", value)
 
     @property
+    @pulumi.getter(name="preferredMaintenanceWindow")
+    def preferred_maintenance_window(self) -> Optional[pulumi.Input[str]]:
+        """
+        Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+        sun:23:00-mon:01:30.
+        """
+        return pulumi.get(self, "preferred_maintenance_window")
+
+    @preferred_maintenance_window.setter
+    def preferred_maintenance_window(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "preferred_maintenance_window", value)
+
+    @property
     @pulumi.getter(name="secondaryClusterName")
     def secondary_cluster_name(self) -> Optional[pulumi.Input[str]]:
         """
@@ -272,6 +354,32 @@ class _EcacheAssociateGlobalSecondaryClusterState:
         pulumi.set(self, "secondary_tenant_id", value)
 
     @property
+    @pulumi.getter(name="snapshotRetentionLimit")
+    def snapshot_retention_limit(self) -> Optional[pulumi.Input[int]]:
+        """
+        Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+        """
+        return pulumi.get(self, "snapshot_retention_limit")
+
+    @snapshot_retention_limit.setter
+    def snapshot_retention_limit(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "snapshot_retention_limit", value)
+
+    @property
+    @pulumi.getter(name="snapshotWindow")
+    def snapshot_window(self) -> Optional[pulumi.Input[str]]:
+        """
+        Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+        a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+        automatically chooses an appropriate time range.
+        """
+        return pulumi.get(self, "snapshot_window")
+
+    @snapshot_window.setter
+    def snapshot_window(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "snapshot_window", value)
+
+    @property
     @pulumi.getter(name="tenantId")
     def tenant_id(self) -> Optional[pulumi.Input[str]]:
         """
@@ -292,9 +400,12 @@ class EcacheAssociateGlobalSecondaryCluster(pulumi.CustomResource):
                  auth_token: Optional[pulumi.Input[str]] = None,
                  description: Optional[pulumi.Input[str]] = None,
                  global_datastore_id: Optional[pulumi.Input[str]] = None,
+                 preferred_maintenance_window: Optional[pulumi.Input[str]] = None,
                  secondary_cluster_name: Optional[pulumi.Input[str]] = None,
                  secondary_kms_key: Optional[pulumi.Input[str]] = None,
                  secondary_tenant_id: Optional[pulumi.Input[str]] = None,
+                 snapshot_retention_limit: Optional[pulumi.Input[int]] = None,
+                 snapshot_window: Optional[pulumi.Input[str]] = None,
                  tenant_id: Optional[pulumi.Input[str]] = None,
                  __props__=None):
         """
@@ -335,7 +446,10 @@ class EcacheAssociateGlobalSecondaryCluster(pulumi.CustomResource):
             description="secondary cluster",
             secondary_cluster_name="red11sc",
             secondary_kms_key="3425fe44-70ad-4eb0-b737-0655ff80d8ae",
-            auth_token="qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw")
+            auth_token="qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw",
+            snapshot_retention_limit=7,
+            snapshot_window="05:00-09:00",
+            preferred_maintenance_window="sun:23:00-mon:01:30")
         ```
 
         ## Import
@@ -359,9 +473,15 @@ class EcacheAssociateGlobalSecondaryCluster(pulumi.CustomResource):
         :param pulumi.Input[str] auth_token: Set a password for authenticating to the ElastiCache instance.
         :param pulumi.Input[str] description: The description for secondary cluster
         :param pulumi.Input[str] global_datastore_id: Specify the global datastore name with which the secondary regional cluster should be associated.
+        :param pulumi.Input[str] preferred_maintenance_window: Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+               sun:23:00-mon:01:30.
         :param pulumi.Input[str] secondary_cluster_name: The name of the elasticache instance that need to be created as secondary regional cluster.
         :param pulumi.Input[str] secondary_kms_key: Specify kms key for secondary cluster
         :param pulumi.Input[str] secondary_tenant_id: The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.
+        :param pulumi.Input[int] snapshot_retention_limit: Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+        :param pulumi.Input[str] snapshot_window: Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+               a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+               automatically chooses an appropriate time range.
         :param pulumi.Input[str] tenant_id: The GUID of the tenant that the elasticache instance datastore has been created in.
         """
         ...
@@ -408,7 +528,10 @@ class EcacheAssociateGlobalSecondaryCluster(pulumi.CustomResource):
             description="secondary cluster",
             secondary_cluster_name="red11sc",
             secondary_kms_key="3425fe44-70ad-4eb0-b737-0655ff80d8ae",
-            auth_token="qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw")
+            auth_token="qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw",
+            snapshot_retention_limit=7,
+            snapshot_window="05:00-09:00",
+            preferred_maintenance_window="sun:23:00-mon:01:30")
         ```
 
         ## Import
@@ -445,9 +568,12 @@ class EcacheAssociateGlobalSecondaryCluster(pulumi.CustomResource):
                  auth_token: Optional[pulumi.Input[str]] = None,
                  description: Optional[pulumi.Input[str]] = None,
                  global_datastore_id: Optional[pulumi.Input[str]] = None,
+                 preferred_maintenance_window: Optional[pulumi.Input[str]] = None,
                  secondary_cluster_name: Optional[pulumi.Input[str]] = None,
                  secondary_kms_key: Optional[pulumi.Input[str]] = None,
                  secondary_tenant_id: Optional[pulumi.Input[str]] = None,
+                 snapshot_retention_limit: Optional[pulumi.Input[int]] = None,
+                 snapshot_window: Optional[pulumi.Input[str]] = None,
                  tenant_id: Optional[pulumi.Input[str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -463,6 +589,7 @@ class EcacheAssociateGlobalSecondaryCluster(pulumi.CustomResource):
             if global_datastore_id is None and not opts.urn:
                 raise TypeError("Missing required property 'global_datastore_id'")
             __props__.__dict__["global_datastore_id"] = global_datastore_id
+            __props__.__dict__["preferred_maintenance_window"] = preferred_maintenance_window
             if secondary_cluster_name is None and not opts.urn:
                 raise TypeError("Missing required property 'secondary_cluster_name'")
             __props__.__dict__["secondary_cluster_name"] = secondary_cluster_name
@@ -470,6 +597,8 @@ class EcacheAssociateGlobalSecondaryCluster(pulumi.CustomResource):
             if secondary_tenant_id is None and not opts.urn:
                 raise TypeError("Missing required property 'secondary_tenant_id'")
             __props__.__dict__["secondary_tenant_id"] = secondary_tenant_id
+            __props__.__dict__["snapshot_retention_limit"] = snapshot_retention_limit
+            __props__.__dict__["snapshot_window"] = snapshot_window
             if tenant_id is None and not opts.urn:
                 raise TypeError("Missing required property 'tenant_id'")
             __props__.__dict__["tenant_id"] = tenant_id
@@ -491,10 +620,13 @@ class EcacheAssociateGlobalSecondaryCluster(pulumi.CustomResource):
             description: Optional[pulumi.Input[str]] = None,
             global_datastore_id: Optional[pulumi.Input[str]] = None,
             identifier: Optional[pulumi.Input[str]] = None,
+            preferred_maintenance_window: Optional[pulumi.Input[str]] = None,
             secondary_cluster_name: Optional[pulumi.Input[str]] = None,
             secondary_kms_key: Optional[pulumi.Input[str]] = None,
             secondary_region: Optional[pulumi.Input[str]] = None,
             secondary_tenant_id: Optional[pulumi.Input[str]] = None,
+            snapshot_retention_limit: Optional[pulumi.Input[int]] = None,
+            snapshot_window: Optional[pulumi.Input[str]] = None,
             tenant_id: Optional[pulumi.Input[str]] = None) -> 'EcacheAssociateGlobalSecondaryCluster':
         """
         Get an existing EcacheAssociateGlobalSecondaryCluster resource's state with the given name, id, and optional extra
@@ -507,10 +639,16 @@ class EcacheAssociateGlobalSecondaryCluster(pulumi.CustomResource):
         :param pulumi.Input[str] description: The description for secondary cluster
         :param pulumi.Input[str] global_datastore_id: Specify the global datastore name with which the secondary regional cluster should be associated.
         :param pulumi.Input[str] identifier: Fullname for secondary regional cluster
+        :param pulumi.Input[str] preferred_maintenance_window: Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+               sun:23:00-mon:01:30.
         :param pulumi.Input[str] secondary_cluster_name: The name of the elasticache instance that need to be created as secondary regional cluster.
         :param pulumi.Input[str] secondary_kms_key: Specify kms key for secondary cluster
         :param pulumi.Input[str] secondary_region: Region of secondary cluster
         :param pulumi.Input[str] secondary_tenant_id: The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.
+        :param pulumi.Input[int] snapshot_retention_limit: Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+        :param pulumi.Input[str] snapshot_window: Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+               a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+               automatically chooses an appropriate time range.
         :param pulumi.Input[str] tenant_id: The GUID of the tenant that the elasticache instance datastore has been created in.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -521,10 +659,13 @@ class EcacheAssociateGlobalSecondaryCluster(pulumi.CustomResource):
         __props__.__dict__["description"] = description
         __props__.__dict__["global_datastore_id"] = global_datastore_id
         __props__.__dict__["identifier"] = identifier
+        __props__.__dict__["preferred_maintenance_window"] = preferred_maintenance_window
         __props__.__dict__["secondary_cluster_name"] = secondary_cluster_name
         __props__.__dict__["secondary_kms_key"] = secondary_kms_key
         __props__.__dict__["secondary_region"] = secondary_region
         __props__.__dict__["secondary_tenant_id"] = secondary_tenant_id
+        __props__.__dict__["snapshot_retention_limit"] = snapshot_retention_limit
+        __props__.__dict__["snapshot_window"] = snapshot_window
         __props__.__dict__["tenant_id"] = tenant_id
         return EcacheAssociateGlobalSecondaryCluster(resource_name, opts=opts, __props__=__props__)
 
@@ -561,6 +702,15 @@ class EcacheAssociateGlobalSecondaryCluster(pulumi.CustomResource):
         return pulumi.get(self, "identifier")
 
     @property
+    @pulumi.getter(name="preferredMaintenanceWindow")
+    def preferred_maintenance_window(self) -> pulumi.Output[str]:
+        """
+        Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+        sun:23:00-mon:01:30.
+        """
+        return pulumi.get(self, "preferred_maintenance_window")
+
+    @property
     @pulumi.getter(name="secondaryClusterName")
     def secondary_cluster_name(self) -> pulumi.Output[str]:
         """
@@ -591,6 +741,24 @@ class EcacheAssociateGlobalSecondaryCluster(pulumi.CustomResource):
         The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.
         """
         return pulumi.get(self, "secondary_tenant_id")
+
+    @property
+    @pulumi.getter(name="snapshotRetentionLimit")
+    def snapshot_retention_limit(self) -> pulumi.Output[int]:
+        """
+        Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+        """
+        return pulumi.get(self, "snapshot_retention_limit")
+
+    @property
+    @pulumi.getter(name="snapshotWindow")
+    def snapshot_window(self) -> pulumi.Output[str]:
+        """
+        Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+        a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+        automatically chooses an appropriate time range.
+        """
+        return pulumi.get(self, "snapshot_window")
 
     @property
     @pulumi.getter(name="tenantId")

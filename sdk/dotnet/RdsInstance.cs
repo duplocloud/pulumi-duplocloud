@@ -806,7 +806,9 @@ namespace DuploCloud.Pulumi
         public Output<string> StorageType { get; private set; } = null!;
 
         /// <summary>
-        /// Whether or not to store RDS details in the AWS secrets manager.
+        /// Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+        /// it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+        /// DuploCloud cannot remove the credentials from Secrets Manager.
         /// </summary>
         [Output("storeDetailsInSecretManager")]
         public Output<bool?> StoreDetailsInSecretManager { get; private set; } = null!;
@@ -1073,7 +1075,9 @@ namespace DuploCloud.Pulumi
         public Input<string>? StorageType { get; set; }
 
         /// <summary>
-        /// Whether or not to store RDS details in the AWS secrets manager.
+        /// Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+        /// it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+        /// DuploCloud cannot remove the credentials from Secrets Manager.
         /// </summary>
         [Input("storeDetailsInSecretManager")]
         public Input<bool>? StoreDetailsInSecretManager { get; set; }
@@ -1339,7 +1343,9 @@ namespace DuploCloud.Pulumi
         public Input<string>? StorageType { get; set; }
 
         /// <summary>
-        /// Whether or not to store RDS details in the AWS secrets manager.
+        /// Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+        /// it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+        /// DuploCloud cannot remove the credentials from Secrets Manager.
         /// </summary>
         [Input("storeDetailsInSecretManager")]
         public Input<bool>? StoreDetailsInSecretManager { get; set; }
