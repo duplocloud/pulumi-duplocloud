@@ -46,6 +46,9 @@ import * as utilities from "./utilities";
  *     secondaryClusterName: "red11sc",
  *     secondaryKmsKey: "3425fe44-70ad-4eb0-b737-0655ff80d8ae",
  *     authToken: "qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw",
+ *     snapshotRetentionLimit: 7,
+ *     snapshotWindow: "05:00-09:00",
+ *     preferredMaintenanceWindow: "sun:23:00-mon:01:30",
  * });
  * ```
  *
@@ -110,6 +113,11 @@ export class EcacheAssociateGlobalSecondaryCluster extends pulumi.CustomResource
      */
     public /*out*/ readonly identifier!: pulumi.Output<string>;
     /**
+     * Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+     * sun:23:00-mon:01:30.
+     */
+    public readonly preferredMaintenanceWindow!: pulumi.Output<string>;
+    /**
      * The name of the elasticache instance that need to be created as secondary regional cluster.
      */
     public readonly secondaryClusterName!: pulumi.Output<string>;
@@ -125,6 +133,16 @@ export class EcacheAssociateGlobalSecondaryCluster extends pulumi.CustomResource
      * The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.
      */
     public readonly secondaryTenantId!: pulumi.Output<string>;
+    /**
+     * Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+     */
+    public readonly snapshotRetentionLimit!: pulumi.Output<number>;
+    /**
+     * Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+     * a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+     * automatically chooses an appropriate time range.
+     */
+    public readonly snapshotWindow!: pulumi.Output<string>;
     /**
      * The GUID of the tenant that the elasticache instance datastore has been created in.
      */
@@ -147,10 +165,13 @@ export class EcacheAssociateGlobalSecondaryCluster extends pulumi.CustomResource
             resourceInputs["description"] = state ? state.description : undefined;
             resourceInputs["globalDatastoreId"] = state ? state.globalDatastoreId : undefined;
             resourceInputs["identifier"] = state ? state.identifier : undefined;
+            resourceInputs["preferredMaintenanceWindow"] = state ? state.preferredMaintenanceWindow : undefined;
             resourceInputs["secondaryClusterName"] = state ? state.secondaryClusterName : undefined;
             resourceInputs["secondaryKmsKey"] = state ? state.secondaryKmsKey : undefined;
             resourceInputs["secondaryRegion"] = state ? state.secondaryRegion : undefined;
             resourceInputs["secondaryTenantId"] = state ? state.secondaryTenantId : undefined;
+            resourceInputs["snapshotRetentionLimit"] = state ? state.snapshotRetentionLimit : undefined;
+            resourceInputs["snapshotWindow"] = state ? state.snapshotWindow : undefined;
             resourceInputs["tenantId"] = state ? state.tenantId : undefined;
         } else {
             const args = argsOrState as EcacheAssociateGlobalSecondaryClusterArgs | undefined;
@@ -169,9 +190,12 @@ export class EcacheAssociateGlobalSecondaryCluster extends pulumi.CustomResource
             resourceInputs["authToken"] = args?.authToken ? pulumi.secret(args.authToken) : undefined;
             resourceInputs["description"] = args ? args.description : undefined;
             resourceInputs["globalDatastoreId"] = args ? args.globalDatastoreId : undefined;
+            resourceInputs["preferredMaintenanceWindow"] = args ? args.preferredMaintenanceWindow : undefined;
             resourceInputs["secondaryClusterName"] = args ? args.secondaryClusterName : undefined;
             resourceInputs["secondaryKmsKey"] = args ? args.secondaryKmsKey : undefined;
             resourceInputs["secondaryTenantId"] = args ? args.secondaryTenantId : undefined;
+            resourceInputs["snapshotRetentionLimit"] = args ? args.snapshotRetentionLimit : undefined;
+            resourceInputs["snapshotWindow"] = args ? args.snapshotWindow : undefined;
             resourceInputs["tenantId"] = args ? args.tenantId : undefined;
             resourceInputs["identifier"] = undefined /*out*/;
             resourceInputs["secondaryRegion"] = undefined /*out*/;
@@ -204,6 +228,11 @@ export interface EcacheAssociateGlobalSecondaryClusterState {
      */
     identifier?: pulumi.Input<string>;
     /**
+     * Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+     * sun:23:00-mon:01:30.
+     */
+    preferredMaintenanceWindow?: pulumi.Input<string>;
+    /**
      * The name of the elasticache instance that need to be created as secondary regional cluster.
      */
     secondaryClusterName?: pulumi.Input<string>;
@@ -219,6 +248,16 @@ export interface EcacheAssociateGlobalSecondaryClusterState {
      * The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.
      */
     secondaryTenantId?: pulumi.Input<string>;
+    /**
+     * Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+     */
+    snapshotRetentionLimit?: pulumi.Input<number>;
+    /**
+     * Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+     * a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+     * automatically chooses an appropriate time range.
+     */
+    snapshotWindow?: pulumi.Input<string>;
     /**
      * The GUID of the tenant that the elasticache instance datastore has been created in.
      */
@@ -242,6 +281,11 @@ export interface EcacheAssociateGlobalSecondaryClusterArgs {
      */
     globalDatastoreId: pulumi.Input<string>;
     /**
+     * Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+     * sun:23:00-mon:01:30.
+     */
+    preferredMaintenanceWindow?: pulumi.Input<string>;
+    /**
      * The name of the elasticache instance that need to be created as secondary regional cluster.
      */
     secondaryClusterName: pulumi.Input<string>;
@@ -253,6 +297,16 @@ export interface EcacheAssociateGlobalSecondaryClusterArgs {
      * The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.
      */
     secondaryTenantId: pulumi.Input<string>;
+    /**
+     * Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+     */
+    snapshotRetentionLimit?: pulumi.Input<number>;
+    /**
+     * Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+     * a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+     * automatically chooses an appropriate time range.
+     */
+    snapshotWindow?: pulumi.Input<string>;
     /**
      * The GUID of the tenant that the elasticache instance datastore has been created in.
      */

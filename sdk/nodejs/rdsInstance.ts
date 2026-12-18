@@ -621,7 +621,9 @@ export class RdsInstance extends pulumi.CustomResource {
      */
     public readonly storageType!: pulumi.Output<string>;
     /**
-     * Whether or not to store RDS details in the AWS secrets manager.
+     * Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+     * it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+     * DuploCloud cannot remove the credentials from Secrets Manager.
      */
     public readonly storeDetailsInSecretManager!: pulumi.Output<boolean | undefined>;
     /**
@@ -906,7 +908,9 @@ export interface RdsInstanceState {
      */
     storageType?: pulumi.Input<string>;
     /**
-     * Whether or not to store RDS details in the AWS secrets manager.
+     * Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+     * it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+     * DuploCloud cannot remove the credentials from Secrets Manager.
      */
     storeDetailsInSecretManager?: pulumi.Input<boolean>;
     /**
@@ -1058,7 +1062,9 @@ export interface RdsInstanceArgs {
      */
     storageType?: pulumi.Input<string>;
     /**
-     * Whether or not to store RDS details in the AWS secrets manager.
+     * Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+     * it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+     * DuploCloud cannot remove the credentials from Secrets Manager.
      */
     storeDetailsInSecretManager?: pulumi.Input<boolean>;
     /**

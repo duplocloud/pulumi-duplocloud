@@ -78,6 +78,10 @@ export class AzureK8NodePool extends pulumi.CustomResource {
      */
     public readonly maxCapacity!: pulumi.Output<number>;
     /**
+     * The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
+     */
+    public readonly maxPodsPerNode!: pulumi.Output<number>;
+    /**
      * The minimum number of nodes which should exist within this Node Pool.
      */
     public readonly minCapacity!: pulumi.Output<number>;
@@ -141,6 +145,7 @@ export class AzureK8NodePool extends pulumi.CustomResource {
             resourceInputs["enableAutoScaling"] = state ? state.enableAutoScaling : undefined;
             resourceInputs["identifier"] = state ? state.identifier : undefined;
             resourceInputs["maxCapacity"] = state ? state.maxCapacity : undefined;
+            resourceInputs["maxPodsPerNode"] = state ? state.maxPodsPerNode : undefined;
             resourceInputs["minCapacity"] = state ? state.minCapacity : undefined;
             resourceInputs["name"] = state ? state.name : undefined;
             resourceInputs["nodeLabels"] = state ? state.nodeLabels : undefined;
@@ -175,6 +180,7 @@ export class AzureK8NodePool extends pulumi.CustomResource {
             resourceInputs["enableAutoScaling"] = args ? args.enableAutoScaling : undefined;
             resourceInputs["identifier"] = args ? args.identifier : undefined;
             resourceInputs["maxCapacity"] = args ? args.maxCapacity : undefined;
+            resourceInputs["maxPodsPerNode"] = args ? args.maxPodsPerNode : undefined;
             resourceInputs["minCapacity"] = args ? args.minCapacity : undefined;
             resourceInputs["name"] = args ? args.name : undefined;
             resourceInputs["nodeLabels"] = args ? args.nodeLabels : undefined;
@@ -222,6 +228,10 @@ export interface AzureK8NodePoolState {
      * The maximum number of nodes which should exist within this Node Pool.
      */
     maxCapacity?: pulumi.Input<number>;
+    /**
+     * The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
+     */
+    maxPodsPerNode?: pulumi.Input<number>;
     /**
      * The minimum number of nodes which should exist within this Node Pool.
      */
@@ -298,6 +308,10 @@ export interface AzureK8NodePoolArgs {
      * The maximum number of nodes which should exist within this Node Pool.
      */
     maxCapacity: pulumi.Input<number>;
+    /**
+     * The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
+     */
+    maxPodsPerNode?: pulumi.Input<number>;
     /**
      * The minimum number of nodes which should exist within this Node Pool.
      */

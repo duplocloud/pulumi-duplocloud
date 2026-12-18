@@ -779,7 +779,9 @@ type RdsInstance struct {
 	// guaranteed, high-performance IOPS. Aurora I/O-Optimized storage offers provisioned IOPS for Aurora clusters that require
 	// consistently high performance for critical workloads. |
 	StorageType pulumi.StringOutput `pulumi:"storageType"`
-	// Whether or not to store RDS details in the AWS secrets manager.
+	// Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+	// it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+	// DuploCloud cannot remove the credentials from Secrets Manager.
 	StoreDetailsInSecretManager pulumi.BoolPtrOutput `pulumi:"storeDetailsInSecretManager"`
 	// The GUID of the tenant that the RDS instance will be created in.
 	TenantId pulumi.StringOutput `pulumi:"tenantId"`
@@ -929,7 +931,9 @@ type rdsInstanceState struct {
 	// guaranteed, high-performance IOPS. Aurora I/O-Optimized storage offers provisioned IOPS for Aurora clusters that require
 	// consistently high performance for critical workloads. |
 	StorageType *string `pulumi:"storageType"`
-	// Whether or not to store RDS details in the AWS secrets manager.
+	// Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+	// it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+	// DuploCloud cannot remove the credentials from Secrets Manager.
 	StoreDetailsInSecretManager *bool `pulumi:"storeDetailsInSecretManager"`
 	// The GUID of the tenant that the RDS instance will be created in.
 	TenantId *string `pulumi:"tenantId"`
@@ -1034,7 +1038,9 @@ type RdsInstanceState struct {
 	// guaranteed, high-performance IOPS. Aurora I/O-Optimized storage offers provisioned IOPS for Aurora clusters that require
 	// consistently high performance for critical workloads. |
 	StorageType pulumi.StringPtrInput
-	// Whether or not to store RDS details in the AWS secrets manager.
+	// Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+	// it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+	// DuploCloud cannot remove the credentials from Secrets Manager.
 	StoreDetailsInSecretManager pulumi.BoolPtrInput
 	// The GUID of the tenant that the RDS instance will be created in.
 	TenantId pulumi.StringPtrInput
@@ -1129,7 +1135,9 @@ type rdsInstanceArgs struct {
 	// guaranteed, high-performance IOPS. Aurora I/O-Optimized storage offers provisioned IOPS for Aurora clusters that require
 	// consistently high performance for critical workloads. |
 	StorageType *string `pulumi:"storageType"`
-	// Whether or not to store RDS details in the AWS secrets manager.
+	// Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+	// it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+	// DuploCloud cannot remove the credentials from Secrets Manager.
 	StoreDetailsInSecretManager *bool `pulumi:"storeDetailsInSecretManager"`
 	// The GUID of the tenant that the RDS instance will be created in.
 	TenantId string `pulumi:"tenantId"`
@@ -1221,7 +1229,9 @@ type RdsInstanceArgs struct {
 	// guaranteed, high-performance IOPS. Aurora I/O-Optimized storage offers provisioned IOPS for Aurora clusters that require
 	// consistently high performance for critical workloads. |
 	StorageType pulumi.StringPtrInput
-	// Whether or not to store RDS details in the AWS secrets manager.
+	// Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+	// it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+	// DuploCloud cannot remove the credentials from Secrets Manager.
 	StoreDetailsInSecretManager pulumi.BoolPtrInput
 	// The GUID of the tenant that the RDS instance will be created in.
 	TenantId pulumi.StringInput
@@ -1514,7 +1524,9 @@ func (o RdsInstanceOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsInstance) pulumi.StringOutput { return v.StorageType }).(pulumi.StringOutput)
 }
 
-// Whether or not to store RDS details in the AWS secrets manager.
+// Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting
+// it re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;
+// DuploCloud cannot remove the credentials from Secrets Manager.
 func (o RdsInstanceOutput) StoreDetailsInSecretManager() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *RdsInstance) pulumi.BoolPtrOutput { return v.StoreDetailsInSecretManager }).(pulumi.BoolPtrOutput)
 }

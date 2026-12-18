@@ -30,6 +30,7 @@ class AzureK8NodePoolArgs:
                  availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[str]]]] = None,
                  enable_auto_scaling: Optional[pulumi.Input[bool]] = None,
                  identifier: Optional[pulumi.Input[int]] = None,
+                 max_pods_per_node: Optional[pulumi.Input[int]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  node_labels: Optional[pulumi.Input[Sequence[pulumi.Input['AzureK8NodePoolNodeLabelArgs']]]] = None,
                  node_taints: Optional[pulumi.Input[Sequence[pulumi.Input[str]]]] = None,
@@ -49,6 +50,7 @@ class AzureK8NodePoolArgs:
         :param pulumi.Input[Sequence[pulumi.Input[str]]] availability_zones: availability zones of node pool
         :param pulumi.Input[bool] enable_auto_scaling: Whether to enable auto-scaler.
         :param pulumi.Input[int] identifier: Node pool identifier. This field is deprecated, Please use `name` instead. identifier has been deprecated instead use name
+        :param pulumi.Input[int] max_pods_per_node: The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
         :param pulumi.Input[str] name: The name of the node pool.
         :param pulumi.Input[Sequence[pulumi.Input['AzureK8NodePoolNodeLabelArgs']]] node_labels: Kubernetes labels which should be applied to nodes in this Node Pool.
         :param pulumi.Input[Sequence[pulumi.Input[str]]] node_taints: A list of Kubernetes taints which should be applied to nodes in the agent pool.
@@ -74,6 +76,8 @@ class AzureK8NodePoolArgs:
             pulumi.log.warn("""identifier is deprecated: identifier has been deprecated instead use name""")
         if identifier is not None:
             pulumi.set(__self__, "identifier", identifier)
+        if max_pods_per_node is not None:
+            pulumi.set(__self__, "max_pods_per_node", max_pods_per_node)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if node_labels is not None:
@@ -201,6 +205,18 @@ class AzureK8NodePoolArgs:
         pulumi.set(self, "identifier", value)
 
     @property
+    @pulumi.getter(name="maxPodsPerNode")
+    def max_pods_per_node(self) -> Optional[pulumi.Input[int]]:
+        """
+        The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "max_pods_per_node")
+
+    @max_pods_per_node.setter
+    def max_pods_per_node(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "max_pods_per_node", value)
+
+    @property
     @pulumi.getter
     def name(self) -> Optional[pulumi.Input[str]]:
         """
@@ -306,6 +322,7 @@ class _AzureK8NodePoolState:
                  enable_auto_scaling: Optional[pulumi.Input[bool]] = None,
                  identifier: Optional[pulumi.Input[int]] = None,
                  max_capacity: Optional[pulumi.Input[int]] = None,
+                 max_pods_per_node: Optional[pulumi.Input[int]] = None,
                  min_capacity: Optional[pulumi.Input[int]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  node_labels: Optional[pulumi.Input[Sequence[pulumi.Input['AzureK8NodePoolNodeLabelArgs']]]] = None,
@@ -325,6 +342,7 @@ class _AzureK8NodePoolState:
         :param pulumi.Input[bool] enable_auto_scaling: Whether to enable auto-scaler.
         :param pulumi.Input[int] identifier: Node pool identifier. This field is deprecated, Please use `name` instead. identifier has been deprecated instead use name
         :param pulumi.Input[int] max_capacity: The maximum number of nodes which should exist within this Node Pool.
+        :param pulumi.Input[int] max_pods_per_node: The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
         :param pulumi.Input[int] min_capacity: The minimum number of nodes which should exist within this Node Pool.
         :param pulumi.Input[str] name: The name of the node pool.
         :param pulumi.Input[Sequence[pulumi.Input['AzureK8NodePoolNodeLabelArgs']]] node_labels: Kubernetes labels which should be applied to nodes in this Node Pool.
@@ -352,6 +370,8 @@ class _AzureK8NodePoolState:
             pulumi.set(__self__, "identifier", identifier)
         if max_capacity is not None:
             pulumi.set(__self__, "max_capacity", max_capacity)
+        if max_pods_per_node is not None:
+            pulumi.set(__self__, "max_pods_per_node", max_pods_per_node)
         if min_capacity is not None:
             pulumi.set(__self__, "min_capacity", min_capacity)
         if name is not None:
@@ -447,6 +467,18 @@ class _AzureK8NodePoolState:
     @max_capacity.setter
     def max_capacity(self, value: Optional[pulumi.Input[int]]):
         pulumi.set(self, "max_capacity", value)
+
+    @property
+    @pulumi.getter(name="maxPodsPerNode")
+    def max_pods_per_node(self) -> Optional[pulumi.Input[int]]:
+        """
+        The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "max_pods_per_node")
+
+    @max_pods_per_node.setter
+    def max_pods_per_node(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "max_pods_per_node", value)
 
     @property
     @pulumi.getter(name="minCapacity")
@@ -592,6 +624,7 @@ class AzureK8NodePool(pulumi.CustomResource):
                  enable_auto_scaling: Optional[pulumi.Input[bool]] = None,
                  identifier: Optional[pulumi.Input[int]] = None,
                  max_capacity: Optional[pulumi.Input[int]] = None,
+                 max_pods_per_node: Optional[pulumi.Input[int]] = None,
                  min_capacity: Optional[pulumi.Input[int]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  node_labels: Optional[pulumi.Input[Sequence[pulumi.Input[Union['AzureK8NodePoolNodeLabelArgs', 'AzureK8NodePoolNodeLabelArgsDict']]]]] = None,
@@ -629,6 +662,7 @@ class AzureK8NodePool(pulumi.CustomResource):
         :param pulumi.Input[bool] enable_auto_scaling: Whether to enable auto-scaler.
         :param pulumi.Input[int] identifier: Node pool identifier. This field is deprecated, Please use `name` instead. identifier has been deprecated instead use name
         :param pulumi.Input[int] max_capacity: The maximum number of nodes which should exist within this Node Pool.
+        :param pulumi.Input[int] max_pods_per_node: The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
         :param pulumi.Input[int] min_capacity: The minimum number of nodes which should exist within this Node Pool.
         :param pulumi.Input[str] name: The name of the node pool.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AzureK8NodePoolNodeLabelArgs', 'AzureK8NodePoolNodeLabelArgsDict']]]] node_labels: Kubernetes labels which should be applied to nodes in this Node Pool.
@@ -685,6 +719,7 @@ class AzureK8NodePool(pulumi.CustomResource):
                  enable_auto_scaling: Optional[pulumi.Input[bool]] = None,
                  identifier: Optional[pulumi.Input[int]] = None,
                  max_capacity: Optional[pulumi.Input[int]] = None,
+                 max_pods_per_node: Optional[pulumi.Input[int]] = None,
                  min_capacity: Optional[pulumi.Input[int]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  node_labels: Optional[pulumi.Input[Sequence[pulumi.Input[Union['AzureK8NodePoolNodeLabelArgs', 'AzureK8NodePoolNodeLabelArgsDict']]]]] = None,
@@ -715,6 +750,7 @@ class AzureK8NodePool(pulumi.CustomResource):
             if max_capacity is None and not opts.urn:
                 raise TypeError("Missing required property 'max_capacity'")
             __props__.__dict__["max_capacity"] = max_capacity
+            __props__.__dict__["max_pods_per_node"] = max_pods_per_node
             if min_capacity is None and not opts.urn:
                 raise TypeError("Missing required property 'min_capacity'")
             __props__.__dict__["min_capacity"] = min_capacity
@@ -748,6 +784,7 @@ class AzureK8NodePool(pulumi.CustomResource):
             enable_auto_scaling: Optional[pulumi.Input[bool]] = None,
             identifier: Optional[pulumi.Input[int]] = None,
             max_capacity: Optional[pulumi.Input[int]] = None,
+            max_pods_per_node: Optional[pulumi.Input[int]] = None,
             min_capacity: Optional[pulumi.Input[int]] = None,
             name: Optional[pulumi.Input[str]] = None,
             node_labels: Optional[pulumi.Input[Sequence[pulumi.Input[Union['AzureK8NodePoolNodeLabelArgs', 'AzureK8NodePoolNodeLabelArgsDict']]]]] = None,
@@ -772,6 +809,7 @@ class AzureK8NodePool(pulumi.CustomResource):
         :param pulumi.Input[bool] enable_auto_scaling: Whether to enable auto-scaler.
         :param pulumi.Input[int] identifier: Node pool identifier. This field is deprecated, Please use `name` instead. identifier has been deprecated instead use name
         :param pulumi.Input[int] max_capacity: The maximum number of nodes which should exist within this Node Pool.
+        :param pulumi.Input[int] max_pods_per_node: The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
         :param pulumi.Input[int] min_capacity: The minimum number of nodes which should exist within this Node Pool.
         :param pulumi.Input[str] name: The name of the node pool.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AzureK8NodePoolNodeLabelArgs', 'AzureK8NodePoolNodeLabelArgsDict']]]] node_labels: Kubernetes labels which should be applied to nodes in this Node Pool.
@@ -794,6 +832,7 @@ class AzureK8NodePool(pulumi.CustomResource):
         __props__.__dict__["enable_auto_scaling"] = enable_auto_scaling
         __props__.__dict__["identifier"] = identifier
         __props__.__dict__["max_capacity"] = max_capacity
+        __props__.__dict__["max_pods_per_node"] = max_pods_per_node
         __props__.__dict__["min_capacity"] = min_capacity
         __props__.__dict__["name"] = name
         __props__.__dict__["node_labels"] = node_labels
@@ -855,6 +894,14 @@ class AzureK8NodePool(pulumi.CustomResource):
         The maximum number of nodes which should exist within this Node Pool.
         """
         return pulumi.get(self, "max_capacity")
+
+    @property
+    @pulumi.getter(name="maxPodsPerNode")
+    def max_pods_per_node(self) -> pulumi.Output[int]:
+        """
+        The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
+        """
+        return pulumi.get(self, "max_pods_per_node")
 
     @property
     @pulumi.getter(name="minCapacity")

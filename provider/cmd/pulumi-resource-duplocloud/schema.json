@@ -51620,6 +51620,10 @@
                     "type": "integer",
                     "description": "The maximum number of nodes which should exist within this Node Pool.\n"
                 },
+                "maxPodsPerNode": {
+                    "type": "integer",
+                    "description": "The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.\n"
+                },
                 "minCapacity": {
                     "type": "integer",
                     "description": "The minimum number of nodes which should exist within this Node Pool.\n"
@@ -51678,6 +51682,7 @@
                 "enableAutoScaling",
                 "identifier",
                 "maxCapacity",
+                "maxPodsPerNode",
                 "minCapacity",
                 "name",
                 "nodeLabels",
@@ -51717,6 +51722,11 @@
                 "maxCapacity": {
                     "type": "integer",
                     "description": "The maximum number of nodes which should exist within this Node Pool.\n"
+                },
+                "maxPodsPerNode": {
+                    "type": "integer",
+                    "description": "The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.\n",
+                    "willReplaceOnChanges": true
                 },
                 "minCapacity": {
                     "type": "integer",
@@ -51808,6 +51818,11 @@
                     "maxCapacity": {
                         "type": "integer",
                         "description": "The maximum number of nodes which should exist within this Node Pool.\n"
+                    },
+                    "maxPodsPerNode": {
+                        "type": "integer",
+                        "description": "The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.\n",
+                        "willReplaceOnChanges": true
                     },
                     "minCapacity": {
                         "type": "integer",
@@ -57343,7 +57358,7 @@
             }
         },
         "duplocloud:index/ecacheAssociateGlobalSecondaryCluster:EcacheAssociateGlobalSecondaryCluster": {
-            "description": "`duplocloud.EcacheAssociateGlobalSecondaryCluster` used to associate Amazon ElastiCache  secondary regional cluster to global datastore's\u003cp\u003eThis resource currently supports, define and manage only Redis based regional cluster\u003c/p\u003e\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as duplocloud from \"@duplocloud/pulumi\";\n\nconst myapp = new duplocloud.Tenant(\"myapp\", {\n    accountName: \"myapp\",\n    planId: \"default\",\n});\nconst re = new duplocloud.EcacheInstance(\"re\", {\n    tenantId: myapp.tenantId,\n    name: \"redp11\",\n    cacheType: 0,\n    replicas: 2,\n    size: \"cache.r6g.large\",\n    engineVersion: \"6.0\",\n    enableClusterMode: true,\n    numberOfShards: 2,\n    automaticFailoverEnabled: true,\n    encryptionInTransit: true,\n    encryptionAtRest: true,\n    kmsKeyId: \"ebdc0518-e512-4cf8-b09a-5cbf2797a736\",\n    authToken: \"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\",\n});\nconst gds = new duplocloud.EcacheGlobalDatastore(\"gds\", {\n    tenantId: myapp.tenantId,\n    primaryInstanceName: re.identifier,\n    globalReplicationGroupName: \"ggrp11\",\n    description: \"global datastore\",\n});\nconst rg = new duplocloud.EcacheAssociateGlobalSecondaryCluster(\"rg\", {\n    tenantId: myapp.tenantId,\n    secondaryTenantId: \"5e9a6dd5-001e-45a0-af67-777da8a9584b\",\n    globalDatastoreId: gds.fullname,\n    description: \"secondary cluster\",\n    secondaryClusterName: \"red11sc\",\n    secondaryKmsKey: \"3425fe44-70ad-4eb0-b737-0655ff80d8ae\",\n    authToken: \"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\",\n});\n```\n```python\nimport pulumi\nimport pulumi_duplocloud as duplocloud\n\nmyapp = duplocloud.Tenant(\"myapp\",\n    account_name=\"myapp\",\n    plan_id=\"default\")\nre = duplocloud.EcacheInstance(\"re\",\n    tenant_id=myapp.tenant_id,\n    name=\"redp11\",\n    cache_type=0,\n    replicas=2,\n    size=\"cache.r6g.large\",\n    engine_version=\"6.0\",\n    enable_cluster_mode=True,\n    number_of_shards=2,\n    automatic_failover_enabled=True,\n    encryption_in_transit=True,\n    encryption_at_rest=True,\n    kms_key_id=\"ebdc0518-e512-4cf8-b09a-5cbf2797a736\",\n    auth_token=\"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\")\ngds = duplocloud.EcacheGlobalDatastore(\"gds\",\n    tenant_id=myapp.tenant_id,\n    primary_instance_name=re.identifier,\n    global_replication_group_name=\"ggrp11\",\n    description=\"global datastore\")\nrg = duplocloud.EcacheAssociateGlobalSecondaryCluster(\"rg\",\n    tenant_id=myapp.tenant_id,\n    secondary_tenant_id=\"5e9a6dd5-001e-45a0-af67-777da8a9584b\",\n    global_datastore_id=gds.fullname,\n    description=\"secondary cluster\",\n    secondary_cluster_name=\"red11sc\",\n    secondary_kms_key=\"3425fe44-70ad-4eb0-b737-0655ff80d8ae\",\n    auth_token=\"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Pulumi = DuploCloud.Pulumi;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var myapp = new Pulumi.Tenant(\"myapp\", new()\n    {\n        AccountName = \"myapp\",\n        PlanId = \"default\",\n    });\n\n    var re = new Pulumi.EcacheInstance(\"re\", new()\n    {\n        TenantId = myapp.TenantId,\n        Name = \"redp11\",\n        CacheType = 0,\n        Replicas = 2,\n        Size = \"cache.r6g.large\",\n        EngineVersion = \"6.0\",\n        EnableClusterMode = true,\n        NumberOfShards = 2,\n        AutomaticFailoverEnabled = true,\n        EncryptionInTransit = true,\n        EncryptionAtRest = true,\n        KmsKeyId = \"ebdc0518-e512-4cf8-b09a-5cbf2797a736\",\n        AuthToken = \"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\",\n    });\n\n    var gds = new Pulumi.EcacheGlobalDatastore(\"gds\", new()\n    {\n        TenantId = myapp.TenantId,\n        PrimaryInstanceName = re.Identifier,\n        GlobalReplicationGroupName = \"ggrp11\",\n        Description = \"global datastore\",\n    });\n\n    var rg = new Pulumi.EcacheAssociateGlobalSecondaryCluster(\"rg\", new()\n    {\n        TenantId = myapp.TenantId,\n        SecondaryTenantId = \"5e9a6dd5-001e-45a0-af67-777da8a9584b\",\n        GlobalDatastoreId = gds.Fullname,\n        Description = \"secondary cluster\",\n        SecondaryClusterName = \"red11sc\",\n        SecondaryKmsKey = \"3425fe44-70ad-4eb0-b737-0655ff80d8ae\",\n        AuthToken = \"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/duplocloud/pulumi-duplocloud/sdk/go/duplocloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tmyapp, err := duplocloud.NewTenant(ctx, \"myapp\", \u0026duplocloud.TenantArgs{\n\t\t\tAccountName: pulumi.String(\"myapp\"),\n\t\t\tPlanId:      pulumi.String(\"default\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tre, err := duplocloud.NewEcacheInstance(ctx, \"re\", \u0026duplocloud.EcacheInstanceArgs{\n\t\t\tTenantId:                 myapp.TenantId,\n\t\t\tName:                     pulumi.String(\"redp11\"),\n\t\t\tCacheType:                pulumi.Int(0),\n\t\t\tReplicas:                 pulumi.Int(2),\n\t\t\tSize:                     pulumi.String(\"cache.r6g.large\"),\n\t\t\tEngineVersion:            pulumi.String(\"6.0\"),\n\t\t\tEnableClusterMode:        pulumi.Bool(true),\n\t\t\tNumberOfShards:           pulumi.Int(2),\n\t\t\tAutomaticFailoverEnabled: pulumi.Bool(true),\n\t\t\tEncryptionInTransit:      pulumi.Bool(true),\n\t\t\tEncryptionAtRest:         pulumi.Bool(true),\n\t\t\tKmsKeyId:                 pulumi.String(\"ebdc0518-e512-4cf8-b09a-5cbf2797a736\"),\n\t\t\tAuthToken:                pulumi.String(\"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tgds, err := duplocloud.NewEcacheGlobalDatastore(ctx, \"gds\", \u0026duplocloud.EcacheGlobalDatastoreArgs{\n\t\t\tTenantId:                   myapp.TenantId,\n\t\t\tPrimaryInstanceName:        re.Identifier,\n\t\t\tGlobalReplicationGroupName: pulumi.String(\"ggrp11\"),\n\t\t\tDescription:                pulumi.String(\"global datastore\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = duplocloud.NewEcacheAssociateGlobalSecondaryCluster(ctx, \"rg\", \u0026duplocloud.EcacheAssociateGlobalSecondaryClusterArgs{\n\t\t\tTenantId:             myapp.TenantId,\n\t\t\tSecondaryTenantId:    pulumi.String(\"5e9a6dd5-001e-45a0-af67-777da8a9584b\"),\n\t\t\tGlobalDatastoreId:    gds.Fullname,\n\t\t\tDescription:          pulumi.String(\"secondary cluster\"),\n\t\t\tSecondaryClusterName: pulumi.String(\"red11sc\"),\n\t\t\tSecondaryKmsKey:      pulumi.String(\"3425fe44-70ad-4eb0-b737-0655ff80d8ae\"),\n\t\t\tAuthToken:            pulumi.String(\"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.duplocloud.Tenant;\nimport com.pulumi.duplocloud.TenantArgs;\nimport com.pulumi.duplocloud.EcacheInstance;\nimport com.pulumi.duplocloud.EcacheInstanceArgs;\nimport com.pulumi.duplocloud.EcacheGlobalDatastore;\nimport com.pulumi.duplocloud.EcacheGlobalDatastoreArgs;\nimport com.pulumi.duplocloud.EcacheAssociateGlobalSecondaryCluster;\nimport com.pulumi.duplocloud.EcacheAssociateGlobalSecondaryClusterArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var myapp = new Tenant(\"myapp\", TenantArgs.builder()\n            .accountName(\"myapp\")\n            .planId(\"default\")\n            .build());\n\n        var re = new EcacheInstance(\"re\", EcacheInstanceArgs.builder()\n            .tenantId(myapp.tenantId())\n            .name(\"redp11\")\n            .cacheType(0)\n            .replicas(2)\n            .size(\"cache.r6g.large\")\n            .engineVersion(\"6.0\")\n            .enableClusterMode(true)\n            .numberOfShards(2)\n            .automaticFailoverEnabled(true)\n            .encryptionInTransit(true)\n            .encryptionAtRest(true)\n            .kmsKeyId(\"ebdc0518-e512-4cf8-b09a-5cbf2797a736\")\n            .authToken(\"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\")\n            .build());\n\n        var gds = new EcacheGlobalDatastore(\"gds\", EcacheGlobalDatastoreArgs.builder()\n            .tenantId(myapp.tenantId())\n            .primaryInstanceName(re.identifier())\n            .globalReplicationGroupName(\"ggrp11\")\n            .description(\"global datastore\")\n            .build());\n\n        var rg = new EcacheAssociateGlobalSecondaryCluster(\"rg\", EcacheAssociateGlobalSecondaryClusterArgs.builder()\n            .tenantId(myapp.tenantId())\n            .secondaryTenantId(\"5e9a6dd5-001e-45a0-af67-777da8a9584b\")\n            .globalDatastoreId(gds.fullname())\n            .description(\"secondary cluster\")\n            .secondaryClusterName(\"red11sc\")\n            .secondaryKmsKey(\"3425fe44-70ad-4eb0-b737-0655ff80d8ae\")\n            .authToken(\"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  myapp:\n    type: duplocloud:Tenant\n    properties:\n      accountName: myapp\n      planId: default\n  re:\n    type: duplocloud:EcacheInstance\n    properties:\n      tenantId: ${myapp.tenantId}\n      name: redp11\n      cacheType: 0\n      replicas: 2\n      size: cache.r6g.large\n      engineVersion: '6.0'\n      enableClusterMode: true\n      numberOfShards: 2\n      automaticFailoverEnabled: true\n      encryptionInTransit: true\n      encryptionAtRest: true\n      kmsKeyId: ebdc0518-e512-4cf8-b09a-5cbf2797a736\n      authToken: qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\n  gds:\n    type: duplocloud:EcacheGlobalDatastore\n    properties:\n      tenantId: ${myapp.tenantId}\n      primaryInstanceName: ${re.identifier}\n      globalReplicationGroupName: ggrp11\n      description: global datastore\n  rg:\n    type: duplocloud:EcacheAssociateGlobalSecondaryCluster\n    properties:\n      tenantId: ${myapp.tenantId}\n      secondaryTenantId: 5e9a6dd5-001e-45a0-af67-777da8a9584b\n      globalDatastoreId: ${gds.fullname}\n      description: secondary cluster\n      secondaryClusterName: red11sc\n      secondaryKmsKey: 3425fe44-70ad-4eb0-b737-0655ff80d8ae\n      authToken: qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nExample: Importing an existing AWS ElastiCache Secondary cluster in a global datastore\n\n - *TENANT_ID* is the tenant GUID\n\n - *SECONDARY_TENANT_ID* tenant id where secondary cluster resides.   \n\n - *GLOBAL_DATASTORE* global datastore name\n\n - *SECONDARY_CLUSTER* secondary cluster name\n\n```sh\n$ pulumi import duplocloud:index/ecacheAssociateGlobalSecondaryCluster:EcacheAssociateGlobalSecondaryCluster sc *TENANT_ID*/ecacheReplicationGroup/*SECONDARY_TENANT_ID*/*GLOBAL_DATASTORE*/*SECONDARY_CLUSTER*\n```\n\n",
+            "description": "`duplocloud.EcacheAssociateGlobalSecondaryCluster` used to associate Amazon ElastiCache  secondary regional cluster to global datastore's\u003cp\u003eThis resource currently supports, define and manage only Redis based regional cluster\u003c/p\u003e\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as duplocloud from \"@duplocloud/pulumi\";\n\nconst myapp = new duplocloud.Tenant(\"myapp\", {\n    accountName: \"myapp\",\n    planId: \"default\",\n});\nconst re = new duplocloud.EcacheInstance(\"re\", {\n    tenantId: myapp.tenantId,\n    name: \"redp11\",\n    cacheType: 0,\n    replicas: 2,\n    size: \"cache.r6g.large\",\n    engineVersion: \"6.0\",\n    enableClusterMode: true,\n    numberOfShards: 2,\n    automaticFailoverEnabled: true,\n    encryptionInTransit: true,\n    encryptionAtRest: true,\n    kmsKeyId: \"ebdc0518-e512-4cf8-b09a-5cbf2797a736\",\n    authToken: \"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\",\n});\nconst gds = new duplocloud.EcacheGlobalDatastore(\"gds\", {\n    tenantId: myapp.tenantId,\n    primaryInstanceName: re.identifier,\n    globalReplicationGroupName: \"ggrp11\",\n    description: \"global datastore\",\n});\nconst rg = new duplocloud.EcacheAssociateGlobalSecondaryCluster(\"rg\", {\n    tenantId: myapp.tenantId,\n    secondaryTenantId: \"5e9a6dd5-001e-45a0-af67-777da8a9584b\",\n    globalDatastoreId: gds.fullname,\n    description: \"secondary cluster\",\n    secondaryClusterName: \"red11sc\",\n    secondaryKmsKey: \"3425fe44-70ad-4eb0-b737-0655ff80d8ae\",\n    authToken: \"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\",\n    snapshotRetentionLimit: 7,\n    snapshotWindow: \"05:00-09:00\",\n    preferredMaintenanceWindow: \"sun:23:00-mon:01:30\",\n});\n```\n```python\nimport pulumi\nimport pulumi_duplocloud as duplocloud\n\nmyapp = duplocloud.Tenant(\"myapp\",\n    account_name=\"myapp\",\n    plan_id=\"default\")\nre = duplocloud.EcacheInstance(\"re\",\n    tenant_id=myapp.tenant_id,\n    name=\"redp11\",\n    cache_type=0,\n    replicas=2,\n    size=\"cache.r6g.large\",\n    engine_version=\"6.0\",\n    enable_cluster_mode=True,\n    number_of_shards=2,\n    automatic_failover_enabled=True,\n    encryption_in_transit=True,\n    encryption_at_rest=True,\n    kms_key_id=\"ebdc0518-e512-4cf8-b09a-5cbf2797a736\",\n    auth_token=\"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\")\ngds = duplocloud.EcacheGlobalDatastore(\"gds\",\n    tenant_id=myapp.tenant_id,\n    primary_instance_name=re.identifier,\n    global_replication_group_name=\"ggrp11\",\n    description=\"global datastore\")\nrg = duplocloud.EcacheAssociateGlobalSecondaryCluster(\"rg\",\n    tenant_id=myapp.tenant_id,\n    secondary_tenant_id=\"5e9a6dd5-001e-45a0-af67-777da8a9584b\",\n    global_datastore_id=gds.fullname,\n    description=\"secondary cluster\",\n    secondary_cluster_name=\"red11sc\",\n    secondary_kms_key=\"3425fe44-70ad-4eb0-b737-0655ff80d8ae\",\n    auth_token=\"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\",\n    snapshot_retention_limit=7,\n    snapshot_window=\"05:00-09:00\",\n    preferred_maintenance_window=\"sun:23:00-mon:01:30\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Pulumi = DuploCloud.Pulumi;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var myapp = new Pulumi.Tenant(\"myapp\", new()\n    {\n        AccountName = \"myapp\",\n        PlanId = \"default\",\n    });\n\n    var re = new Pulumi.EcacheInstance(\"re\", new()\n    {\n        TenantId = myapp.TenantId,\n        Name = \"redp11\",\n        CacheType = 0,\n        Replicas = 2,\n        Size = \"cache.r6g.large\",\n        EngineVersion = \"6.0\",\n        EnableClusterMode = true,\n        NumberOfShards = 2,\n        AutomaticFailoverEnabled = true,\n        EncryptionInTransit = true,\n        EncryptionAtRest = true,\n        KmsKeyId = \"ebdc0518-e512-4cf8-b09a-5cbf2797a736\",\n        AuthToken = \"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\",\n    });\n\n    var gds = new Pulumi.EcacheGlobalDatastore(\"gds\", new()\n    {\n        TenantId = myapp.TenantId,\n        PrimaryInstanceName = re.Identifier,\n        GlobalReplicationGroupName = \"ggrp11\",\n        Description = \"global datastore\",\n    });\n\n    var rg = new Pulumi.EcacheAssociateGlobalSecondaryCluster(\"rg\", new()\n    {\n        TenantId = myapp.TenantId,\n        SecondaryTenantId = \"5e9a6dd5-001e-45a0-af67-777da8a9584b\",\n        GlobalDatastoreId = gds.Fullname,\n        Description = \"secondary cluster\",\n        SecondaryClusterName = \"red11sc\",\n        SecondaryKmsKey = \"3425fe44-70ad-4eb0-b737-0655ff80d8ae\",\n        AuthToken = \"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\",\n        SnapshotRetentionLimit = 7,\n        SnapshotWindow = \"05:00-09:00\",\n        PreferredMaintenanceWindow = \"sun:23:00-mon:01:30\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/duplocloud/pulumi-duplocloud/sdk/go/duplocloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tmyapp, err := duplocloud.NewTenant(ctx, \"myapp\", \u0026duplocloud.TenantArgs{\n\t\t\tAccountName: pulumi.String(\"myapp\"),\n\t\t\tPlanId:      pulumi.String(\"default\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tre, err := duplocloud.NewEcacheInstance(ctx, \"re\", \u0026duplocloud.EcacheInstanceArgs{\n\t\t\tTenantId:                 myapp.TenantId,\n\t\t\tName:                     pulumi.String(\"redp11\"),\n\t\t\tCacheType:                pulumi.Int(0),\n\t\t\tReplicas:                 pulumi.Int(2),\n\t\t\tSize:                     pulumi.String(\"cache.r6g.large\"),\n\t\t\tEngineVersion:            pulumi.String(\"6.0\"),\n\t\t\tEnableClusterMode:        pulumi.Bool(true),\n\t\t\tNumberOfShards:           pulumi.Int(2),\n\t\t\tAutomaticFailoverEnabled: pulumi.Bool(true),\n\t\t\tEncryptionInTransit:      pulumi.Bool(true),\n\t\t\tEncryptionAtRest:         pulumi.Bool(true),\n\t\t\tKmsKeyId:                 pulumi.String(\"ebdc0518-e512-4cf8-b09a-5cbf2797a736\"),\n\t\t\tAuthToken:                pulumi.String(\"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tgds, err := duplocloud.NewEcacheGlobalDatastore(ctx, \"gds\", \u0026duplocloud.EcacheGlobalDatastoreArgs{\n\t\t\tTenantId:                   myapp.TenantId,\n\t\t\tPrimaryInstanceName:        re.Identifier,\n\t\t\tGlobalReplicationGroupName: pulumi.String(\"ggrp11\"),\n\t\t\tDescription:                pulumi.String(\"global datastore\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = duplocloud.NewEcacheAssociateGlobalSecondaryCluster(ctx, \"rg\", \u0026duplocloud.EcacheAssociateGlobalSecondaryClusterArgs{\n\t\t\tTenantId:                   myapp.TenantId,\n\t\t\tSecondaryTenantId:          pulumi.String(\"5e9a6dd5-001e-45a0-af67-777da8a9584b\"),\n\t\t\tGlobalDatastoreId:          gds.Fullname,\n\t\t\tDescription:                pulumi.String(\"secondary cluster\"),\n\t\t\tSecondaryClusterName:       pulumi.String(\"red11sc\"),\n\t\t\tSecondaryKmsKey:            pulumi.String(\"3425fe44-70ad-4eb0-b737-0655ff80d8ae\"),\n\t\t\tAuthToken:                  pulumi.String(\"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\"),\n\t\t\tSnapshotRetentionLimit:     pulumi.Int(7),\n\t\t\tSnapshotWindow:             pulumi.String(\"05:00-09:00\"),\n\t\t\tPreferredMaintenanceWindow: pulumi.String(\"sun:23:00-mon:01:30\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.duplocloud.Tenant;\nimport com.pulumi.duplocloud.TenantArgs;\nimport com.pulumi.duplocloud.EcacheInstance;\nimport com.pulumi.duplocloud.EcacheInstanceArgs;\nimport com.pulumi.duplocloud.EcacheGlobalDatastore;\nimport com.pulumi.duplocloud.EcacheGlobalDatastoreArgs;\nimport com.pulumi.duplocloud.EcacheAssociateGlobalSecondaryCluster;\nimport com.pulumi.duplocloud.EcacheAssociateGlobalSecondaryClusterArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var myapp = new Tenant(\"myapp\", TenantArgs.builder()\n            .accountName(\"myapp\")\n            .planId(\"default\")\n            .build());\n\n        var re = new EcacheInstance(\"re\", EcacheInstanceArgs.builder()\n            .tenantId(myapp.tenantId())\n            .name(\"redp11\")\n            .cacheType(0)\n            .replicas(2)\n            .size(\"cache.r6g.large\")\n            .engineVersion(\"6.0\")\n            .enableClusterMode(true)\n            .numberOfShards(2)\n            .automaticFailoverEnabled(true)\n            .encryptionInTransit(true)\n            .encryptionAtRest(true)\n            .kmsKeyId(\"ebdc0518-e512-4cf8-b09a-5cbf2797a736\")\n            .authToken(\"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\")\n            .build());\n\n        var gds = new EcacheGlobalDatastore(\"gds\", EcacheGlobalDatastoreArgs.builder()\n            .tenantId(myapp.tenantId())\n            .primaryInstanceName(re.identifier())\n            .globalReplicationGroupName(\"ggrp11\")\n            .description(\"global datastore\")\n            .build());\n\n        var rg = new EcacheAssociateGlobalSecondaryCluster(\"rg\", EcacheAssociateGlobalSecondaryClusterArgs.builder()\n            .tenantId(myapp.tenantId())\n            .secondaryTenantId(\"5e9a6dd5-001e-45a0-af67-777da8a9584b\")\n            .globalDatastoreId(gds.fullname())\n            .description(\"secondary cluster\")\n            .secondaryClusterName(\"red11sc\")\n            .secondaryKmsKey(\"3425fe44-70ad-4eb0-b737-0655ff80d8ae\")\n            .authToken(\"qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\")\n            .snapshotRetentionLimit(7)\n            .snapshotWindow(\"05:00-09:00\")\n            .preferredMaintenanceWindow(\"sun:23:00-mon:01:30\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  myapp:\n    type: duplocloud:Tenant\n    properties:\n      accountName: myapp\n      planId: default\n  re:\n    type: duplocloud:EcacheInstance\n    properties:\n      tenantId: ${myapp.tenantId}\n      name: redp11\n      cacheType: 0\n      replicas: 2\n      size: cache.r6g.large\n      engineVersion: '6.0'\n      enableClusterMode: true\n      numberOfShards: 2\n      automaticFailoverEnabled: true\n      encryptionInTransit: true\n      encryptionAtRest: true\n      kmsKeyId: ebdc0518-e512-4cf8-b09a-5cbf2797a736\n      authToken: qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\n  gds:\n    type: duplocloud:EcacheGlobalDatastore\n    properties:\n      tenantId: ${myapp.tenantId}\n      primaryInstanceName: ${re.identifier}\n      globalReplicationGroupName: ggrp11\n      description: global datastore\n  rg:\n    type: duplocloud:EcacheAssociateGlobalSecondaryCluster\n    properties:\n      tenantId: ${myapp.tenantId}\n      secondaryTenantId: 5e9a6dd5-001e-45a0-af67-777da8a9584b\n      globalDatastoreId: ${gds.fullname}\n      description: secondary cluster\n      secondaryClusterName: red11sc\n      secondaryKmsKey: 3425fe44-70ad-4eb0-b737-0655ff80d8ae\n      authToken: qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw\n      snapshotRetentionLimit: 7\n      snapshotWindow: 05:00-09:00\n      preferredMaintenanceWindow: sun:23:00-mon:01:30\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nExample: Importing an existing AWS ElastiCache Secondary cluster in a global datastore\n\n - *TENANT_ID* is the tenant GUID\n\n - *SECONDARY_TENANT_ID* tenant id where secondary cluster resides.   \n\n - *GLOBAL_DATASTORE* global datastore name\n\n - *SECONDARY_CLUSTER* secondary cluster name\n\n```sh\n$ pulumi import duplocloud:index/ecacheAssociateGlobalSecondaryCluster:EcacheAssociateGlobalSecondaryCluster sc *TENANT_ID*/ecacheReplicationGroup/*SECONDARY_TENANT_ID*/*GLOBAL_DATASTORE*/*SECONDARY_CLUSTER*\n```\n\n",
             "properties": {
                 "authToken": {
                     "type": "string",
@@ -57362,6 +57377,10 @@
                     "type": "string",
                     "description": "Fullname for secondary regional cluster\n"
                 },
+                "preferredMaintenanceWindow": {
+                    "type": "string",
+                    "description": "Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:\nsun:23:00-mon:01:30.\n"
+                },
                 "secondaryClusterName": {
                     "type": "string",
                     "description": "The name of the elasticache instance that need to be created as secondary regional cluster.\n"
@@ -57378,6 +57397,14 @@
                     "type": "string",
                     "description": "The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.\n"
                 },
+                "snapshotRetentionLimit": {
+                    "type": "integer",
+                    "description": "Specify retention limit in days for the secondary cluster. Accepted values - 1-35.\n"
+                },
+                "snapshotWindow": {
+                    "type": "string",
+                    "description": "Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking\na daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache\nautomatically chooses an appropriate time range.\n"
+                },
                 "tenantId": {
                     "type": "string",
                     "description": "The GUID of the tenant that the elasticache instance datastore has been created in.\n"
@@ -57387,9 +57414,12 @@
                 "description",
                 "globalDatastoreId",
                 "identifier",
+                "preferredMaintenanceWindow",
                 "secondaryClusterName",
                 "secondaryRegion",
                 "secondaryTenantId",
+                "snapshotRetentionLimit",
+                "snapshotWindow",
                 "tenantId"
             ],
             "inputProperties": {
@@ -57408,6 +57438,10 @@
                     "description": "Specify the global datastore name with which the secondary regional cluster should be associated.\n",
                     "willReplaceOnChanges": true
                 },
+                "preferredMaintenanceWindow": {
+                    "type": "string",
+                    "description": "Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:\nsun:23:00-mon:01:30.\n"
+                },
                 "secondaryClusterName": {
                     "type": "string",
                     "description": "The name of the elasticache instance that need to be created as secondary regional cluster.\n",
@@ -57422,6 +57456,14 @@
                     "type": "string",
                     "description": "The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.\n",
                     "willReplaceOnChanges": true
+                },
+                "snapshotRetentionLimit": {
+                    "type": "integer",
+                    "description": "Specify retention limit in days for the secondary cluster. Accepted values - 1-35.\n"
+                },
+                "snapshotWindow": {
+                    "type": "string",
+                    "description": "Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking\na daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache\nautomatically chooses an appropriate time range.\n"
                 },
                 "tenantId": {
                     "type": "string",
@@ -57457,6 +57499,10 @@
                         "type": "string",
                         "description": "Fullname for secondary regional cluster\n"
                     },
+                    "preferredMaintenanceWindow": {
+                        "type": "string",
+                        "description": "Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:\nsun:23:00-mon:01:30.\n"
+                    },
                     "secondaryClusterName": {
                         "type": "string",
                         "description": "The name of the elasticache instance that need to be created as secondary regional cluster.\n",
@@ -57475,6 +57521,14 @@
                         "type": "string",
                         "description": "The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.\n",
                         "willReplaceOnChanges": true
+                    },
+                    "snapshotRetentionLimit": {
+                        "type": "integer",
+                        "description": "Specify retention limit in days for the secondary cluster. Accepted values - 1-35.\n"
+                    },
+                    "snapshotWindow": {
+                        "type": "string",
+                        "description": "Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking\na daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache\nautomatically chooses an appropriate time range.\n"
                     },
                     "tenantId": {
                         "type": "string",
@@ -65680,7 +65734,7 @@
                 },
                 "storeDetailsInSecretManager": {
                     "type": "boolean",
-                    "description": "Whether or not to store RDS details in the AWS secrets manager.\n"
+                    "description": "Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting\nit re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;\nDuploCloud cannot remove the credentials from Secrets Manager.\n"
                 },
                 "tenantId": {
                     "type": "string",
@@ -65839,8 +65893,7 @@
                 },
                 "storeDetailsInSecretManager": {
                     "type": "boolean",
-                    "description": "Whether or not to store RDS details in the AWS secrets manager.\n",
-                    "willReplaceOnChanges": true
+                    "description": "Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting\nit re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;\nDuploCloud cannot remove the credentials from Secrets Manager.\n"
                 },
                 "tenantId": {
                     "type": "string",
@@ -66007,8 +66060,7 @@
                     },
                     "storeDetailsInSecretManager": {
                         "type": "boolean",
-                        "description": "Whether or not to store RDS details in the AWS secrets manager.\n",
-                        "willReplaceOnChanges": true
+                        "description": "Whether or not to store RDS details in the AWS secrets manager. Can be enabled in-place on an existing instance: setting\nit re-applies the master password and moves the credentials into AWS Secrets Manager. It cannot be turned off once set;\nDuploCloud cannot remove the credentials from Secrets Manager.\n"
                     },
                     "tenantId": {
                         "type": "string",

@@ -63,13 +63,16 @@ import (
 //				return err
 //			}
 //			_, err = duplocloud.NewEcacheAssociateGlobalSecondaryCluster(ctx, "rg", &duplocloud.EcacheAssociateGlobalSecondaryClusterArgs{
-//				TenantId:             myapp.TenantId,
-//				SecondaryTenantId:    pulumi.String("5e9a6dd5-001e-45a0-af67-777da8a9584b"),
-//				GlobalDatastoreId:    gds.Fullname,
-//				Description:          pulumi.String("secondary cluster"),
-//				SecondaryClusterName: pulumi.String("red11sc"),
-//				SecondaryKmsKey:      pulumi.String("3425fe44-70ad-4eb0-b737-0655ff80d8ae"),
-//				AuthToken:            pulumi.String("qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw"),
+//				TenantId:                   myapp.TenantId,
+//				SecondaryTenantId:          pulumi.String("5e9a6dd5-001e-45a0-af67-777da8a9584b"),
+//				GlobalDatastoreId:          gds.Fullname,
+//				Description:                pulumi.String("secondary cluster"),
+//				SecondaryClusterName:       pulumi.String("red11sc"),
+//				SecondaryKmsKey:            pulumi.String("3425fe44-70ad-4eb0-b737-0655ff80d8ae"),
+//				AuthToken:                  pulumi.String("qasxdqwdqadasdqxqwqwsxqswdsqxqwxqwxwqqw"),
+//				SnapshotRetentionLimit:     pulumi.Int(7),
+//				SnapshotWindow:             pulumi.String("05:00-09:00"),
+//				PreferredMaintenanceWindow: pulumi.String("sun:23:00-mon:01:30"),
 //			})
 //			if err != nil {
 //				return err
@@ -106,6 +109,9 @@ type EcacheAssociateGlobalSecondaryCluster struct {
 	GlobalDatastoreId pulumi.StringOutput `pulumi:"globalDatastoreId"`
 	// Fullname for secondary regional cluster
 	Identifier pulumi.StringOutput `pulumi:"identifier"`
+	// Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+	// sun:23:00-mon:01:30.
+	PreferredMaintenanceWindow pulumi.StringOutput `pulumi:"preferredMaintenanceWindow"`
 	// The name of the elasticache instance that need to be created as secondary regional cluster.
 	SecondaryClusterName pulumi.StringOutput `pulumi:"secondaryClusterName"`
 	// Specify kms key for secondary cluster
@@ -114,6 +120,12 @@ type EcacheAssociateGlobalSecondaryCluster struct {
 	SecondaryRegion pulumi.StringOutput `pulumi:"secondaryRegion"`
 	// The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.
 	SecondaryTenantId pulumi.StringOutput `pulumi:"secondaryTenantId"`
+	// Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+	SnapshotRetentionLimit pulumi.IntOutput `pulumi:"snapshotRetentionLimit"`
+	// Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+	// a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+	// automatically chooses an appropriate time range.
+	SnapshotWindow pulumi.StringOutput `pulumi:"snapshotWindow"`
 	// The GUID of the tenant that the elasticache instance datastore has been created in.
 	TenantId pulumi.StringOutput `pulumi:"tenantId"`
 }
@@ -175,6 +187,9 @@ type ecacheAssociateGlobalSecondaryClusterState struct {
 	GlobalDatastoreId *string `pulumi:"globalDatastoreId"`
 	// Fullname for secondary regional cluster
 	Identifier *string `pulumi:"identifier"`
+	// Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+	// sun:23:00-mon:01:30.
+	PreferredMaintenanceWindow *string `pulumi:"preferredMaintenanceWindow"`
 	// The name of the elasticache instance that need to be created as secondary regional cluster.
 	SecondaryClusterName *string `pulumi:"secondaryClusterName"`
 	// Specify kms key for secondary cluster
@@ -183,6 +198,12 @@ type ecacheAssociateGlobalSecondaryClusterState struct {
 	SecondaryRegion *string `pulumi:"secondaryRegion"`
 	// The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.
 	SecondaryTenantId *string `pulumi:"secondaryTenantId"`
+	// Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+	SnapshotRetentionLimit *int `pulumi:"snapshotRetentionLimit"`
+	// Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+	// a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+	// automatically chooses an appropriate time range.
+	SnapshotWindow *string `pulumi:"snapshotWindow"`
 	// The GUID of the tenant that the elasticache instance datastore has been created in.
 	TenantId *string `pulumi:"tenantId"`
 }
@@ -196,6 +217,9 @@ type EcacheAssociateGlobalSecondaryClusterState struct {
 	GlobalDatastoreId pulumi.StringPtrInput
 	// Fullname for secondary regional cluster
 	Identifier pulumi.StringPtrInput
+	// Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+	// sun:23:00-mon:01:30.
+	PreferredMaintenanceWindow pulumi.StringPtrInput
 	// The name of the elasticache instance that need to be created as secondary regional cluster.
 	SecondaryClusterName pulumi.StringPtrInput
 	// Specify kms key for secondary cluster
@@ -204,6 +228,12 @@ type EcacheAssociateGlobalSecondaryClusterState struct {
 	SecondaryRegion pulumi.StringPtrInput
 	// The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.
 	SecondaryTenantId pulumi.StringPtrInput
+	// Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+	SnapshotRetentionLimit pulumi.IntPtrInput
+	// Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+	// a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+	// automatically chooses an appropriate time range.
+	SnapshotWindow pulumi.StringPtrInput
 	// The GUID of the tenant that the elasticache instance datastore has been created in.
 	TenantId pulumi.StringPtrInput
 }
@@ -219,12 +249,21 @@ type ecacheAssociateGlobalSecondaryClusterArgs struct {
 	Description *string `pulumi:"description"`
 	// Specify the global datastore name with which the secondary regional cluster should be associated.
 	GlobalDatastoreId string `pulumi:"globalDatastoreId"`
+	// Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+	// sun:23:00-mon:01:30.
+	PreferredMaintenanceWindow *string `pulumi:"preferredMaintenanceWindow"`
 	// The name of the elasticache instance that need to be created as secondary regional cluster.
 	SecondaryClusterName string `pulumi:"secondaryClusterName"`
 	// Specify kms key for secondary cluster
 	SecondaryKmsKey *string `pulumi:"secondaryKmsKey"`
 	// The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.
 	SecondaryTenantId string `pulumi:"secondaryTenantId"`
+	// Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+	SnapshotRetentionLimit *int `pulumi:"snapshotRetentionLimit"`
+	// Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+	// a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+	// automatically chooses an appropriate time range.
+	SnapshotWindow *string `pulumi:"snapshotWindow"`
 	// The GUID of the tenant that the elasticache instance datastore has been created in.
 	TenantId string `pulumi:"tenantId"`
 }
@@ -237,12 +276,21 @@ type EcacheAssociateGlobalSecondaryClusterArgs struct {
 	Description pulumi.StringPtrInput
 	// Specify the global datastore name with which the secondary regional cluster should be associated.
 	GlobalDatastoreId pulumi.StringInput
+	// Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+	// sun:23:00-mon:01:30.
+	PreferredMaintenanceWindow pulumi.StringPtrInput
 	// The name of the elasticache instance that need to be created as secondary regional cluster.
 	SecondaryClusterName pulumi.StringInput
 	// Specify kms key for secondary cluster
 	SecondaryKmsKey pulumi.StringPtrInput
 	// The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.
 	SecondaryTenantId pulumi.StringInput
+	// Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+	SnapshotRetentionLimit pulumi.IntPtrInput
+	// Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+	// a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+	// automatically chooses an appropriate time range.
+	SnapshotWindow pulumi.StringPtrInput
 	// The GUID of the tenant that the elasticache instance datastore has been created in.
 	TenantId pulumi.StringInput
 }
@@ -354,6 +402,14 @@ func (o EcacheAssociateGlobalSecondaryClusterOutput) Identifier() pulumi.StringO
 	return o.ApplyT(func(v *EcacheAssociateGlobalSecondaryCluster) pulumi.StringOutput { return v.Identifier }).(pulumi.StringOutput)
 }
 
+// Specify the weekly time range (in UTC) during which system maintenance can occur for the secondary cluster. Example:
+// sun:23:00-mon:01:30.
+func (o EcacheAssociateGlobalSecondaryClusterOutput) PreferredMaintenanceWindow() pulumi.StringOutput {
+	return o.ApplyT(func(v *EcacheAssociateGlobalSecondaryCluster) pulumi.StringOutput {
+		return v.PreferredMaintenanceWindow
+	}).(pulumi.StringOutput)
+}
+
 // The name of the elasticache instance that need to be created as secondary regional cluster.
 func (o EcacheAssociateGlobalSecondaryClusterOutput) SecondaryClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcacheAssociateGlobalSecondaryCluster) pulumi.StringOutput { return v.SecondaryClusterName }).(pulumi.StringOutput)
@@ -372,6 +428,18 @@ func (o EcacheAssociateGlobalSecondaryClusterOutput) SecondaryRegion() pulumi.St
 // The tenant*id where secondary cluster need to be created. **NOTE** The tenant*id must belong to a region different from that of the primary cluster.
 func (o EcacheAssociateGlobalSecondaryClusterOutput) SecondaryTenantId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcacheAssociateGlobalSecondaryCluster) pulumi.StringOutput { return v.SecondaryTenantId }).(pulumi.StringOutput)
+}
+
+// Specify retention limit in days for the secondary cluster. Accepted values - 1-35.
+func (o EcacheAssociateGlobalSecondaryClusterOutput) SnapshotRetentionLimit() pulumi.IntOutput {
+	return o.ApplyT(func(v *EcacheAssociateGlobalSecondaryCluster) pulumi.IntOutput { return v.SnapshotRetentionLimit }).(pulumi.IntOutput)
+}
+
+// Specify snapshot window for the secondary cluster. The daily time range (in UTC) during which ElastiCache begins taking
+// a daily snapshot of your node group (shard). Example: 05:00-09:00. If you do not specify this parameter, ElastiCache
+// automatically chooses an appropriate time range.
+func (o EcacheAssociateGlobalSecondaryClusterOutput) SnapshotWindow() pulumi.StringOutput {
+	return o.ApplyT(func(v *EcacheAssociateGlobalSecondaryCluster) pulumi.StringOutput { return v.SnapshotWindow }).(pulumi.StringOutput)
 }
 
 // The GUID of the tenant that the elasticache instance datastore has been created in.

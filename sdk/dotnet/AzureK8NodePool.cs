@@ -67,6 +67,12 @@ namespace DuploCloud.Pulumi
         public Output<int> MaxCapacity { get; private set; } = null!;
 
         /// <summary>
+        /// The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
+        /// </summary>
+        [Output("maxPodsPerNode")]
+        public Output<int> MaxPodsPerNode { get; private set; } = null!;
+
+        /// <summary>
         /// The minimum number of nodes which should exist within this Node Pool.
         /// </summary>
         [Output("minCapacity")]
@@ -222,6 +228,12 @@ namespace DuploCloud.Pulumi
         public Input<int> MaxCapacity { get; set; } = null!;
 
         /// <summary>
+        /// The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
+        /// </summary>
+        [Input("maxPodsPerNode")]
+        public Input<int>? MaxPodsPerNode { get; set; }
+
+        /// <summary>
         /// The minimum number of nodes which should exist within this Node Pool.
         /// </summary>
         [Input("minCapacity", required: true)]
@@ -348,6 +360,12 @@ namespace DuploCloud.Pulumi
         /// </summary>
         [Input("maxCapacity")]
         public Input<int>? MaxCapacity { get; set; }
+
+        /// <summary>
+        /// The maximum number of pods that can run on each node in the node pool. Must be at least 10. Changing this forces a new resource to be created.
+        /// </summary>
+        [Input("maxPodsPerNode")]
+        public Input<int>? MaxPodsPerNode { get; set; }
 
         /// <summary>
         /// The minimum number of nodes which should exist within this Node Pool.
